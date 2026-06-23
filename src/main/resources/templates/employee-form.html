@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::div})}">
+<body>
+    <div class="max-w-2xl mx-auto space-y-6">
+        <div class="border-b border-slate-200 pb-4">
+            <h1 class="text-2xl font-semibold text-slate-900 tracking-tight" th:text="${employee.empno == null ? 'Fiche d\'intégration employé' : 'Modification des données employé'}">Formulaire</h1>
+            <p class="text-sm text-slate-500 mt-1">Veuillez renseigner rigoureusement l'ensemble des attributs requis pour la persistance relationnelle.</p>
+        </div>
+
+        <form th:action="@{/employees/save}" th:object="${employee}" method="post" class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm space-y-6">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label for="empno" class="block text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">Code Matricule (Unique)</label>
+                    <input type="number" id="empno" th:field="*{empno}" th:readonly="${employee.empno != null}" required
+                           class="mt-2 block w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-slate-50 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 font-mono" />
+                </div>
+
+                <div>
+                    <label for="ename" class="block text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">Nom de famille</label>
+                    <input type="text" id="ename" th:field="*{ename}" required style="text-transform: uppercase;"
+                           class="mt-2 block w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900" />
+                </div>
+
+                <div>
+                    <label for="job" class="block text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">Intitulé du poste</label>
+                    <input type="text" id="job" th:field="*{job}" required
+                           class="mt-2 block w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900" />
+                </div>
+
+                <div>
+                    <label for="mgr" class="block text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">Code Matricule Manager (MGR)</label>
+                    <input type="number" id="mgr" th:field="*{mgr}"
+                           class="mt-2 block w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 font-mono" />
+                </div>
+
+                <div>
+                    <label for="hiredate" class="block text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">Date d'embauche effective</label>
+                    <input type="date" id="hiredate" th:field="*{hiredate}" required
+                           class="mt-2 block w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 font-mono" />
+                </div>
+
+                <div>
+                    <label for="sal" class="block text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">Rémunération mensuelle ($)</label>
+                    <input type="number" step="0.01" id="sal" th:field="*{sal}" required
+                           class="mt-2 block w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 font-mono" />
+                </div>
+
+                <div>
+                    <label for="comm" class="block text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">Commissions ($)</label>
+                    <input type="number" step="0.01" id="comm" th:field="*{comm}"
+                           class="mt-2 block w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 font-mono" />
+                </div>
+
+                <div>
+                    <label for="deptno" class="block text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">Département d'affectation (DEPTNO)</label>
+                    <input type="number" id="deptno" th:field="*{deptno}" required
+                           class="mt-2 block w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 font-mono" />
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end space-x-4 border-t border-slate-200 pt-4 mt-6">
+                <a th:href="@{/employees}" class="text-sm font-medium text-slate-600 hover:text-slate-800 hover:underline">Annuler</a>
+                <button type="submit" class="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-md hover:bg-slate-800 transition shadow-sm">
+                    Enregistrer la fiche
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

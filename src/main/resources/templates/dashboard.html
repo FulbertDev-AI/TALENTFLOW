@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::div})}">
+<body>
+    <div class="space-y-6">
+        <div class="border-b border-slate-200 pb-4">
+            <h1 class="text-2xl font-semibold text-slate-900 tracking-tight">Tableau de bord statistique</h1>
+            <p class="text-sm text-slate-500 mt-1">Données synchronisées de manière automatisée via le déclencheur de la base de données Oracle.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div th:each="stat : ${stats}" class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Département</div>
+                <div class="text-xl font-bold text-slate-800 mt-1" th:text="'Code : ' + ${stat.numdept}">00</div>
+                <div class="mt-4 flex items-baseline justify-between">
+                    <span class="text-3xl font-semibold tracking-tight text-slate-900" th:text="${stat.nbreEmp}">0</span>
+                    <span class="text-xs text-slate-500 font-medium">Employé(s) inscrit(s)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden mt-8">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+                <h2 class="text-sm font-medium text-slate-700">Registre d'audit de la table : DEV_STATISTIQUE</h2>
+            </div>
+            <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+                <thead class="bg-slate-100 text-slate-600 uppercase font-mono text-xs">
+                    <tr>
+                        <th class="px-6 py-3 font-medium">Identifiant Département (NUMDEPT)</th>
+                        <th class="px-6 py-3 font-medium">Effectif Recensé (NBREEMP)</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-700">
+                    <tr th:each="stat : ${stats}" class="hover:bg-slate-50 transition">
+                        <td class="px-6 py-4 font-mono font-medium" th:text="${stat.numdept}">-</td>
+                        <td class="px-6 py-4" th:text="${stat.nbreEmp}">-</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(stats)}">
+                        <td colspan="2" class="px-6 py-8 text-center text-slate-400 italic">Aucune donnée statistique enregistrée. Ajoutez un employé pour initialiser le processus.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

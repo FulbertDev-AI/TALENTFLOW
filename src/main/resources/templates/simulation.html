@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::div})}">
+<body>
+    <div class="max-w-3xl mx-auto space-y-6">
+        <div class="border-b border-slate-200 pb-4">
+            <h1 class="text-2xl font-semibold text-slate-900 tracking-tight">Simulateur de classification et revenus</h1>
+            <p class="text-sm text-slate-500 mt-1">Exécution à la demande de la procédure stockée EMPLOYE_GRADE compilée sur le serveur Oracle.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+            <form th:action="@{/simulation/calculer}" method="post" class="flex flex-col sm:flex-row items-end gap-4">
+                <div class="flex-grow">
+                    <label for="empno" class="block text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">Saisir le matricule de l'employé à évaluer</label>
+                    <input type="number" id="empno" name="empno" th:value="${empno}" required placeholder="Exemple : 7566"
+                           class="mt-2 block w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 font-mono" />
+                </div>
+                <button type="submit" class="w-full sm:w-auto px-5 py-2 bg-slate-900 text-white text-sm font-medium rounded-md hover:bg-slate-800 transition shadow-sm whitespace-nowrap">
+                    Exécuter l'analyse PL/SQL
+                </button>
+            </form>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden" th:if="${grade != null or error != null}">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+                <h2 class="text-sm font-medium text-slate-700">Paramètres de retour de la procédure Oracle</h2>
+            </div>
+            
+            <div class="p-6">
+                <div th:if="${error != null}" class="p-4 bg-red-50 border border-red-200 text-red-800 text-sm rounded-md font-medium">
+                    Structure Oracle : <span class="font-mono text-xs block mt-1" th:text="${error}">Message d'erreur</span>
+                </div>
+
+                <div th:if="${grade != null}" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="border-l-4 border-slate-400 bg-slate-50 p-4">
+                        <div class="text-xs text-slate-400 font-mono uppercase tracking-wider">Paramètre : P_GRADE (OUT)</div>
+                        <div class="text-2xl font-bold text-slate-900 mt-1" th:text="'Grade ' + ${grade}">Grade -</div>
+                        <p class="text-xs text-slate-500 mt-1">Niveau calculé d'après la table de correspondance DEV_SALGRADE.</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-slate-900 bg-slate-50 p-4">
+                        <div class="text-xs text-slate-400 font-mono uppercase tracking-wider">Paramètre : P_REVENUE (OUT)</div>
+                        <div class="text-2xl font-bold text-slate-900 mt-1" th:text="${#numbers.formatDecimal(revenue, 1, 2)} + ' $'">0.00 $</div>
+                        <p class="text-xs text-slate-500 mt-1">Estimation du revenu annuel calculé (Salaire de base brut x 12 + indemnités).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

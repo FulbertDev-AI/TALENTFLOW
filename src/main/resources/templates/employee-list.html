@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::div})}">
+<body>
+    <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-4">
+            <div>
+                <h1 class="text-2xl font-semibold text-slate-900 tracking-tight">Registre du personnel</h1>
+                <p class="text-sm text-slate-500 mt-1">Consultation et modification globale de la table DEV_EMP.</p>
+            </div>
+            <div class="mt-4 sm:mt-0">
+                <a th:href="@{/employees/new}" class="inline-flex items-center px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-md hover:bg-slate-800 transition shadow-sm">
+                    Ajouter un employé
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
+            <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+                <thead class="bg-slate-50 text-slate-500 uppercase font-mono text-xs border-b border-slate-200">
+                    <tr>
+                        <th class="px-4 py-3 font-medium">Matricule</th>
+                        <th class="px-4 py-3 font-medium">Nom</th>
+                        <th class="px-4 py-3 font-medium">Poste</th>
+                        <th class="px-4 py-3 font-medium">Manager</th>
+                        <th class="px-4 py-3 font-medium">Recrutement</th>
+                        <th class="px-4 py-3 font-medium text-right">Salaire ($)</th>
+                        <th class="px-4 py-3 font-medium text-right">Comm. ($)</th>
+                        <th class="px-4 py-3 font-medium text-center">Dépt</th>
+                        <th class="px-4 py-3 font-medium text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-700">
+                    <tr th:each="emp : ${employees}" class="hover:bg-slate-50 transition">
+                        <td class="px-4 py-4 font-mono font-medium text-slate-900" th:text="${emp.empno}">0000</td>
+                        <td class="px-4 py-4 font-semibold text-slate-900" th:text="${emp.ename}">-</td>
+                        <td class="px-4 py-4 text-slate-600" th:text="${emp.job}">-</td>
+                        <td class="px-4 py-4 font-mono text-slate-500" th:text="${emp.mgr != null ? emp.mgr : '-'}">-</td>
+                        <td class="px-4 py-4 text-slate-600" th:text="${emp.hiredate}">-</td>
+                        <td class="px-4 py-4 text-right font-mono font-medium" th:text="${#numbers.formatDecimal(emp.sal, 1, 2)}">0.00</td>
+                        <td class="px-4 py-4 text-right font-mono text-slate-500" th:text="${emp.comm != null ? #numbers.formatDecimal(emp.comm, 1, 2) : '0.00'}">0.00</td>
+                        <td class="px-4 py-4 text-center font-mono font-medium text-slate-600" th:text="${emp.deptno}">-</td>
+                        <td class="px-4 py-4 text-center space-x-3 text-xs">
+                            <a th:href="@{/employees/edit/{id}(id=${emp.empno})}" class="text-slate-600 hover:text-blue-600 hover:underline font-medium">Modifier</a>
+                            <a th:href="@{/employees/delete/{id}(id=${emp.empno})}" class="text-red-600 hover:text-red-800 hover:underline font-medium" onclick="return confirm('Confirmer la suppression définitive de cet enregistrement ?');">Supprimer</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(employees)}">
+                        <td colspan="9" class="px-4 py-12 text-center text-slate-400 italic">Aucun employé enregistré dans la base de données actuelle.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
